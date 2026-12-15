@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>חתימה על הסכם · יהונתן לוזון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style id="ctcss"></style>
+<style>
+  :root{--bg:#F5F2ED;--ink:#1d1b18;--muted:#6b655c;--accent:#E0662F;--card:#fff;--line:#e6e0d6;--ok:#1f7a4d;--bad:#b42318;--gold:#b2976b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 14px 60px}
+  .brand{text-align:center;color:var(--muted);font-size:14px;margin-bottom:8px}
+  h1.t{text-align:center;font-size:24px;margin:0 0 6px;font-weight:800}
+  .sub{text-align:center;color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+  .card h2.s{font-size:18px;margin:0 0 12px}
+  .docwrap{padding:22px 20px}
+  button{font:inherit;font-weight:700;border-radius:12px;border:0;cursor:pointer}
+  .btn{width:100%;font-size:18px;color:#fff;background:var(--accent);padding:14px;min-height:50px}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .link{background:none;color:var(--muted);text-decoration:underline;font-weight:500;padding:4px}
+  .err{color:var(--bad);font-size:14px;min-height:20px;margin:4px 0 8px}
+  .msg{text-align:center;padding:40px 20px}.msg .big{font-size:52px}
+  .hide{display:none!important}
+  .otp{width:100%;font:inherit;letter-spacing:8px;text-align:center;font-size:24px;font-weight:700;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:6px}
+  .note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:14px 0 4px;cursor:pointer}
+  .chk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+  /* שדות בתוך החוזה */
+  .ct .f.in{padding-top:2px;color:#8d8d8d}
+  .ct .f.in .lbl{display:block;font-size:8.5pt}
+  .ct .f.in input{display:block;width:100%;border:0;background:transparent;font:inherit;font-size:11pt;color:#1d1b18;padding:2px 0 4px;outline:none}
+  .ct .f.in input:placeholder-shown{background:#fff6ee}
+  .ct .f.in input:focus{background:#fff}
+  .ct .f.in.bad{border-bottom-color:var(--bad)}
+  .ct .f.val{color:#8d8d8d}.ct .f.val .lbl{display:block;font-size:8.5pt}.ct .f.val b{display:block;font-weight:500;color:#1d1b18;font-size:11pt}
+  .ct .f.sig{min-height:0;padding-top:4px}
+  .ct .f.sig + .f{min-height:70px}
+  .padbox{position:relative}
+  #pad{display:block;width:100%;height:150px;border:2px dashed #d9cdb5;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+  .padbar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 2px;font-size:12px;color:var(--muted)}
+  .padbar button{font-size:14px;padding:6px 14px;background:#f1ebe0;color:var(--ink)}
+  @media(max-width:620px){
+    .docwrap{padding:14px 10px}
+    .ct h1{font-size:19pt}
+    .ct header{flex-wrap:wrap;gap:6px}
+    .ct .biz{text-align:right}
+    .ct .boxes{flex-wrap:wrap}.ct .box{flex:1 1 calc(50% - 7px)}
+    .ct .fields{grid-template-columns:1fr}
+  }
+  /* עמודים ל-PDF (מחוץ למסך) */
+  #out{position:fixed;left:-20000px;top:0}
+  .pdfpg{width:794px;padding:56px 60px;background:#fff}
+  .cert{width:794px;height:1123px;overflow:hidden;padding:60px 64px;background:#fff;color:#111;font:15px/1.7 Heebo,sans-serif;direction:rtl}
+  .cert h3{font-size:24px;margin:0 0 6px}.cert .s{color:#555;margin-bottom:24px}
+  .cert table{width:100%;border-collapse:collapse;margin:10px 0 18px}.cert td{border:1px solid #ddd;padding:8px 10px;vertical-align:top}.cert td:first-child{width:200px;background:#f7f5f1;font-weight:700}
+  .cert .mono{font-family:monospace;font-size:12px;word-break:break-all;direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">יהונתן לוזון · מאמן מנטלי</div>
+  <div id="load" class="msg"><div class="big">⏳</div><p>טוען את ההסכם…</p></div>
+  <div id="stop" class="msg hide"><div class="big" id="stopIcon">⚠️</div><h1 class="t" id="stopTitle"></h1><p class="sub" id="stopText"></p></div>
+
+  <div id="main" class="hide">
+    <h1 class="t" id="title"></h1>
+    <p class="sub" id="hello"></p>
+    <div class="card docwrap"><div id="ct" class="ct"></div>
+      <label class="chk"><input type="checkbox" id="fagree"> <span>קראתי את ההסכם ואני מסכים/ה לתנאיו</span></label>
+    </div>
+    <div class="card">
+      <h2 class="s">אימות ושליחה</h2>
+      <div id="step1">
+        <p style="margin:0 0 12px">נשלח קוד חד-פעמי למייל שלך כדי לאמת שזה באמת את/ה.</p>
+        <div class="err" id="err1"></div>
+        <button class="btn" id="sendOtp" type="button">שלח לי קוד אימות</button>
+      </div>
+      <div id="step2" class="hide">
+        <label for="fotp">הקוד שקיבלת במייל</label>
+        <input id="fotp" class="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        <div class="err" id="err2"></div>
+        <button class="btn" id="signBtn" type="button">חתום על ההסכם</button>
+        <p class="note"><button class="link" id="resend" type="button">לא הגיע? שלח שוב</button></p>
+      </div>
+      <p class="note">החתימה, הפרטים, השעה והמכשיר נשמרים כתיעוד לחתימה. תעודת הזהות נשמרת מוצפנת.</p>
+    </div>
+  </div>
+</div>
+<div id="out"></div>
+
+<script src="contracts.js"></script>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbykbSkHoGxYKiIYvdFW_zRnW6cJH7s2ZNKtJRpOrP9CsBpL1Z26yBg4pQlKR7-aTZM2/exec';
+const LINK_DAYS = 14;
+const TITLES = { '2': 'הסכם אימון מנטלי – חודשיים', '4': 'הסכם אימון מנטלי – 4 חודשים', '6': 'הסכם אימון מנטלי – 6 חודשים' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const token = new URLSearchParams(location.search).get('t') || '';
+let C = null;              // תשובת השרת (pubKey, docHash…)
+let serverP = null;        // הבטחה לתשובת השרת
+let pkg = '', rendered = false;
+let pad, ctx, strokes = [], cur = null, inkLen = 0;
+
+/* ---------- פרטים מהקישור (#d=…) – נשלחים מקלינית, לא עוברים לשום שרת ---------- */
+function linkData() {
+  try {
+    const m = location.hash.match(/[#&]d=([^&]+)/); if (!m) return null;
+    let b = decodeURIComponent(m[1]).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0))));
+    return o && typeof o === 'object' ? o : null;
+  } catch (e) { return null; }
+}
+const L = linkData() || {};
+
+const ERRS = {
+  not_found: ['הקישור לא תקין', 'כדאי לבדוק שהעתקת את כל הקישור, או לבקש קישור חדש.'],
+  expired: ['הקישור פג תוקף', 'הקישור תקף ל-14 יום. אפשר לבקש מיהונתן קישור חדש.'],
+  already_signed: ['ההסכם כבר נחתם', 'עותק חתום נשלח אליך במייל.', '✅'],
+  cancelled: ['ההסכם בוטל', 'לפרטים אפשר לפנות ליהונתן: 058-500-8617'],
+  no_template: ['ההסכם עדיין לא מוכן', 'נסה/י שוב מאוחר יותר.']
+};
+function stop(code) {
+  const [t, x, i] = ERRS[code] || ['משהו לא עבד', 'נסה/י שוב בעוד רגע, או פנה/י ליהונתן: 058-500-8617'];
+  $('load').classList.add('hide'); $('main').classList.add('hide'); $('stop').classList.remove('hide');
+  $('stopTitle').textContent = t; $('stopText').textContent = x; if (i) $('stopIcon').textContent = i;
+}
+async function api(body) {
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify({ token, ...body }) });
+  return r.json();
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const b64ToBytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+function bytesToB64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+function validId(id) {
+  id = String(id).replace(/\D/g, ''); if (id.length < 5 || id.length > 9) return false; id = id.padStart(9, '0');
+  return [...id].reduce((s, d, i) => { let n = +d * ((i % 2) + 1); return s + (n > 9 ? n - 9 : n); }, 0) % 10 === 0;
+}
+const dmy = iso => { const m = String(iso || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+const ymdTZ = d => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
+
+/* ---------- טעינת ספריות ה-PDF ברקע (רק לשלב החתימה) ---------- */
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+let libsP = null;
+const libs = () => libsP || (libsP = Promise.all([
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'),
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')
+]));
+
+/* ---------- שרת: נטען ברקע, עם ניסיונות חוזרים אם הבקשה עוד לא נקלטה ---------- */
+async function fetchServer() {
+  const t0 = Date.now();
+  for (let i = 0; ; i++) {
+    let r;
+    try { r = await api({ action: 'get' }); } catch (e) { r = { ok: false, error: 'net' }; }
+    if (r.ok) return r;
+    const fresh = L.d && (Date.now() - new Date(L.ts || L.d).getTime()) < 15 * 60e3;
+    const retry = r.error === 'net' || r.error === 'server' || (r.error === 'not_found' && (fresh || i < 2));
+    if (!retry || Date.now() - t0 > 150e3) throw r;
+    await sleep(Math.min(3000 + i * 1500, 8000));
+  }
+}
+
+/* ---------- הצגת החוזה ---------- */
+const FIELD = {
+  name: { type: 'text', ac: 'name', ph: 'שם פרטי ושם משפחה' },
+  id: { type: 'text', ac: 'off', ph: '9 ספרות', im: 'numeric', max: 9 },
+  phone: { type: 'tel', ac: 'tel', ph: '05X-XXX-XXXX', im: 'tel' },
+  email: { type: 'email', ac: 'email', ph: 'name@example.com', im: 'email' },
+  start: { type: 'date', ac: 'off', ph: '' }
+};
+let V = {};
+function render(p, data) {
+  if (rendered) return; rendered = true; pkg = p;
+  $('ctcss').textContent = window.CT_CSS || '';
+  $('ct').innerHTML = window.CONTRACTS[p];
+  $('title').textContent = TITLES[p] || 'הסכם אימון מנטלי';
+  const first = String(data.n || '').trim().split(/\s+/)[0];
+  $('hello').textContent = (first ? 'שלום ' + first + ', ' : '') + 'זה ההסכם שלנו. קרא/י, השלם/י פרטים חסרים וחתום/י בסוף.';
+  const pre = { name: data.n, id: data.i, phone: data.p, email: data.e, start: data.s };
+  $('ct').querySelectorAll('.f[data-k]').forEach(el => {
+    const k = el.dataset.k, lbl = el.textContent.trim();
+    if (k === 'date') { el.className = 'f val'; el.innerHTML = `<span class="lbl">${esc(lbl)}</span><b class="sentdate">${esc(dmy(data.d))}</b>`; return; }
+    if (k === 'sig') {
+      el.classList.add('sig'); el.dataset.k = 'sig';
+      el.innerHTML = `<span class="lbl" style="font-size:8.5pt;color:#8d8d8d">${esc(lbl)}</span><div class="padbox"><canvas id="pad" aria-label="משטח חתימה"></canvas></div><div class="padbar"><span>חתום/י כאן עם האצבע או העכבר</span><button type="button" id="clear">נקה</button></div>`;
+      return;
+    }
+    const f = FIELD[k]; if (!f) return;
+    const v = String(pre[k] || '').trim();
+    el.className = 'f in'; el.dataset.k = k;
+    el.innerHTML = `<span class="lbl">${esc(lbl)}${v ? '' : ' *'}</span><input data-f="${k}" type="${f.type}" autocomplete="${f.ac}" ${f.im ? `inputmode="${f.im}"` : ''} ${f.max ? `maxlength="${f.max}"` : ''} placeholder="${esc(f.ph)}" value="${esc(v)}">`;
+  });
+  $('load').classList.add('hide'); $('main').classList.remove('hide');
+  initPad();
+  setTimeout(libs, 300);
+}
+function fillFromServer(c) {
+  const map = { name: c.clientName, email: c.email, phone: c.phone };
+  for (const k in map) { const i = document.querySelector(`input[data-f="${k}"]`); if (i && !i.value && map[k]) { i.value = map[k]; i.previousElementSibling.textContent = i.previousElementSibling.textContent.replace(/ \*$/, ''); } }
+  document.querySelectorAll('.sentdate').forEach(b => { if (!b.textContent && c.expiresAt) b.textContent = dmy(ymdTZ(new Date(c.expiresAt).getTime() - LINK_DAYS * 864e5)); });
+}
+const pkgFromTitle = t => /חודשיים/.test(t) ? '2' : /6/.test(t) ? '6' : '4';
+
+(async () => {
+  if (!token) return stop('not_found');
+  serverP = fetchServer();
+  if (L.k && window.CONTRACTS && window.CONTRACTS[L.k]) render(String(L.k), L);   // מיידי – בלי לחכות לשרת
+  try {
+    C = await serverP;
+    if (!rendered) render(pkgFromTitle(C.title), { n: C.clientName, e: C.email, p: C.phone, d: C.expiresAt ? ymdTZ(new Date(C.expiresAt).getTime() - LINK_DAYS * 864e5) : '' });
+    fillFromServer(C);
+  } catch (e) {
+    stop(e && e.error && ERRS[e.error] ? e.error : 'server');
+  }
+})();
+
+/* ---------- משטח חתימה: שומר את הקווים ומצייר מחדש בכל שינוי גודל ---------- */
+function initPad() {
+  pad = $('pad'); ctx = pad.getContext('2d');
+  const size = () => {
+    const r = pad.getBoundingClientRect(); if (!r.width) return;
+    const d = Math.max(1, window.devicePixelRatio || 1);
+    const w = Math.round(r.width * d), h = Math.round(r.height * d);
+    if (pad.width !== w || pad.height !== h) { pad.width = w; pad.height = h; }
+    ctx.setTransform(d, 0, 0, d, 0, 0); redraw();
+  };
+  const redraw = () => {
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    ctx.lineWidth = 2.6; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#14213d';
+    const r = pad.getBoundingClientRect();
+    for (const s of strokes) {
+      ctx.beginPath();
+      s.forEach((p, i) => { const x = p[0] * r.width, y = p[1] * r.height; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      if (s.length === 1) { const x = s[0][0] * r.width, y = s[0][1] * r.height; ctx.lineTo(x + 0.1, y + 0.1); }
+      ctx.stroke();
+    }
+  };
+  const pos = (cx, cy) => { const r = pad.getBoundingClientRect(); return [(cx - r.left) / r.width, (cy - r.top) / r.height]; };
+  const start = (cx, cy) => { cur = [pos(cx, cy)]; strokes.push(cur); redraw(); };
+  const move = (cx, cy) => {
+    if (!cur) return; const p = pos(cx, cy), q = cur[cur.length - 1], r = pad.getBoundingClientRect();
+    inkLen += Math.hypot((p[0] - q[0]) * r.width, (p[1] - q[1]) * r.height); cur.push(p); redraw();
+  };
+  const end = () => { cur = null; };
+  if (window.PointerEvent) {
+    pad.addEventListener('pointerdown', e => { e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (x) {} start(e.clientX, e.clientY); });
+    pad.addEventListener('pointermove', e => { if (!cur) return; e.preventDefault(); ((e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e]).forEach(x => move(x.clientX, x.clientY)); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => pad.addEventListener(t, end));
+  } else {
+    pad.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; start(t.clientX, t.clientY); }, { passive: false });
+    pad.addEventListener('touchmove', e => { e.preventDefault(); const t = e.touches[0]; move(t.clientX, t.clientY); }, { passive: false });
+    pad.addEventListener('touchend', end);
+    pad.addEventListener('mousedown', e => start(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+    window.addEventListener('mouseup', end);
+  }
+  $('clear').onclick = () => { strokes = []; inkLen = 0; cur = null; redraw(); };
+  window.addEventListener('resize', size);
+  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(size)).observe(pad);
+  size();
+}
+const hasSig = () => inkLen > 25;
+function sigPng() {   // חתימה נקייה ברקע שקוף, בגודל קבוע
+  const c = document.createElement('canvas'); c.width = 900; c.height = 300;
+  const x = c.getContext('2d'); x.lineWidth = 6; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#14213d';
+  for (const s of strokes) { x.beginPath(); s.forEach((p, i) => i ? x.lineTo(p[0] * 900, p[1] * 300) : x.moveTo(p[0] * 900, p[1] * 300)); x.stroke(); }
+  return c.toDataURL('image/png');
+}
+
+/* ---------- בדיקה ושליחת קוד ---------- */
+const val = k => { const i = document.querySelector(`input[data-f="${k}"]`); return i ? i.value.trim() : ''; };
+function check() {
+  document.querySelectorAll('.f.in').forEach(e => e.classList.remove('bad'));
+  const bad = (k, m) => { const i = document.querySelector(`input[data-f="${k}"]`); if (i) { i.closest('.f').classList.add('bad'); } return m; };
+  if (val('name').split(/\s+/).length < 2) return bad('name', 'צריך שם מלא (שם פרטי ושם משפחה).');
+  if (!validId(val('id'))) return bad('id', 'מספר תעודת הזהות לא תקין.');
+  if (val('phone').replace(/\D/g, '').length < 9) return bad('phone', 'מספר הטלפון לא נראה תקין.');
+  if (!/^\S+@\S+\.\S+$/.test(val('email'))) return bad('email', 'כתובת האימייל לא תקינה.');
+  if (!val('start')) return bad('start', 'צריך לבחור תאריך תחילת תהליך.');
+  if (!$('fagree').checked) return 'צריך לסמן שקראת את ההסכם ושאת/ה מסכים/ה לתנאיו.';
+  if (!hasSig()) return 'צריך לחתום במשטח החתימה שבסוף ההסכם.';
+  return '';
+}
+async function ready(errEl) {
+  if (C) return true;
+  errEl.textContent = 'מתחבר למערכת…';
+  try { C = await serverP; errEl.textContent = ''; return true; } catch (e) { errEl.textContent = 'אין חיבור למערכת כרגע. נסה/י שוב בעוד רגע.'; return false; }
+}
+async function sendOtp(errEl, btn) {
+  const m = check(); errEl.textContent = m; if (m) { const b = document.querySelector('.f.bad'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'שולח…';
+  // מציגים מיד את שדה הקוד – השליחה רצה ברקע
+  $('step1').classList.add('hide'); $('step2').classList.remove('hide'); $('err2').textContent = 'שולח קוד ל-' + val('email') + '…'; $('fotp').focus();
+  prepare();
+  try {
+    if (!(await ready($('err2')))) throw { msg: 'אין חיבור למערכת כרגע. נסה/י שוב בעוד רגע.' };
+    const r = await api({ action: 'otp', email: val('email') });
+    if (!r.ok) throw { msg: r.error === 'too_many' ? 'נשלחו יותר מדי קודים. נסה/י שוב בעוד שעה.' : r.error in ERRS ? ERRS[r.error][0] : 'לא הצלחנו לשלוח קוד. נסה/י שוב.' };
+    $('err2').textContent = 'הקוד נשלח ל-' + val('email');
+  } catch (e) {
+    $('step2').classList.add('hide'); $('step1').classList.remove('hide');
+    $('err1').textContent = (e && e.msg) || 'בעיית תקשורת. נסה/י שוב.';
+  }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+$('sendOtp').onclick = () => sendOtp($('err1'), $('sendOtp'));
+$('resend').onclick = () => sendOtp($('err2'), $('resend'));
+
+/* ---------- יצירת ה-PDF החתום ---------- */
+async function encryptId(id) {
+  const key = await crypto.subtle.importKey('jwk', C.pubKey, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  return bytesToB64(new Uint8Array(await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, key, new TextEncoder().encode(id))));
+}
+async function contractPages(f, sig) {   // החוזה המלא כפי שהלקוח ראה, עם הפרטים והחתימה, חתוך לעמודי A4 בין סעיפים
+  const host = $('out'); host.innerHTML = '';
+  const pg = document.createElement('div'); pg.className = 'pdfpg ct'; pg.innerHTML = window.CONTRACTS[pkg]; host.appendChild(pg); pg.querySelectorAll('.scr').forEach(e => e.remove());
+  const vals = { name: f.name, id: f.id, phone: f.phone, email: f.email, start: dmy(f.startDate) };
+  const dates = [...document.querySelectorAll('.sentdate')].map(b => b.textContent);
+  let di = 0;
+  pg.querySelectorAll('.f[data-k]').forEach(el => {
+    const k = el.dataset.k, lbl = el.textContent.trim();
+    if (k === 'sig') { el.innerHTML = `<span style="font-size:8.5pt;color:#8d8d8d">${esc(lbl)}</span><img src="${sig}" style="position:absolute;left:8px;bottom:2px;height:48px">`; return; }
+    const v = k === 'date' ? (dates[di++] || '') : vals[k];
+    el.innerHTML = `<span style="font-size:8.5pt;color:#8d8d8d">${esc(lbl)}</span><b style="display:block;font-weight:500;color:#1d1b18;font-size:11pt">${esc(v)}</b>`;
+  });
+  pg.querySelectorAll('.f[data-k=sig], .f[data-k=sig] + .f').forEach(e => e.style.minHeight = '64px');
+  await document.fonts.ready;
+  const W = 794, H = 1123, PAD = 56, scale = 1.6;
+  const cv = await html2canvas(pg, { scale, backgroundColor: '#fff', width: W, windowWidth: W });
+  // נקודות חיתוך מותרות: סוף של כל בלוק
+  const top0 = pg.getBoundingClientRect().top;
+  const cuts = [...pg.querySelectorAll('header,.intro,.boxes,.c,.sub,table,.ex,.card,footer')].map(e => Math.ceil(e.getBoundingClientRect().bottom - top0)).sort((a, b) => a - b);
+  const total = pg.offsetHeight; const pages = []; let s = 0;
+  while (s < total - 2) {
+    const usable = s === 0 ? H - PAD : H - 2 * PAD;
+    let e = s + usable; if (e >= total) e = total;
+    else { const ok = cuts.filter(c => c > s + 200 && c <= e); if (ok.length) e = ok[ok.length - 1] + 4; }
+    const c2 = document.createElement('canvas'); c2.width = W * scale; c2.height = H * scale;
+    const x = c2.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c2.width, c2.height);
+    const top = s === 0 ? 0 : PAD;
+    x.drawImage(cv, 0, s * scale, W * scale, (e - s) * scale, 0, top * scale, W * scale, (e - s) * scale);
+    pages.push(c2.toDataURL('image/jpeg', 0.85)); s = e;
+  }
+  host.innerHTML = ''; return pages;
+}
+async function certPage(html) {
+  const host = $('out'); host.innerHTML = '<div class="cert">' + html + '</div>';
+  const cv = await html2canvas(host.firstChild, { scale: 1.6, backgroundColor: '#fff' });
+  host.innerHTML = ''; return cv.toDataURL('image/jpeg', 0.85);
+}
+function snap() {
+  return { name: val('name'), id: val('id').replace(/\D/g, ''), phone: val('phone'), email: val('email'), startDate: val('start') };
+}
+const snapKey = f => JSON.stringify(f) + '|' + strokes.length + '|' + Math.round(inkLen);
+let pre = null;   // ה-PDF שהוכן מראש בזמן ההמתנה לקוד
+async function buildPdf(f) {
+  await libs();
+  let ip = ''; try { ip = (await (await fetch('https://api.ipify.org?format=json')).json()).ip || ''; } catch (e) {}
+  const when = new Date(), whenTxt = when.toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ' (שעון ישראל)';
+  const sig = sigPng(), ua = navigator.userAgent, title = TITLES[pkg] || C.title;
+  const imgs = await contractPages(f, sig);
+  const rows = a => '<table>' + a.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('') + '</table>';
+  imgs.push(await certPage(`<h3>תעודת חתימה</h3><div class="s">תיעוד החתימה האלקטרונית על המסמך</div>` + rows([
+    ['מסמך', esc(title)], ['נחתם על ידי', esc(f.name)], ['מייל שאומת בקוד חד-פעמי', esc(f.email)], ['תאריך ושעת חתימה', esc(whenTxt) + '<br><span class="mono">' + esc(when.toISOString()) + '</span>'],
+    ['כתובת IP', '<span class="mono">' + esc(ip || 'לא זמינה') + '</span>'], ['מכשיר ודפדפן', '<span class="mono">' + esc(ua) + '</span>'],
+    ['טביעת אצבע (SHA-256) של נוסח ההסכם', '<span class="mono">' + esc(C.docHash) + '</span>'], ['מזהה בקשה', '<span class="mono">' + esc(token) + '</span>'],
+    ['אופן אימות', 'קוד חד-פעמי שנשלח לאימייל ואומת לפני החתימה']]) +
+    `<p style="color:#555;font-size:13px">העמודים הקודמים הם ההסכם כפי שהוצג לחותם/ת, עם הפרטים והחתימה. הקובץ החתום נשמר ונעול לאחר החתימה.</p>`));
+  const pdf = await PDFLib.PDFDocument.create();
+  for (const j of imgs) { const img = await pdf.embedJpg(j), page = pdf.addPage([595.28, 841.89]); page.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 }); }
+  pdf.setTitle(title + ' – ' + f.name); pdf.setProducer('המשרד של יהונתן');
+  const out = await pdf.save();
+  return { out: bytesToB64(out), when, ip, ua, idEnc: await encryptId(f.id) };
+}
+function prepare() {   // מכין את ה-PDF ברקע בזמן שהלקוח ממתין לקוד
+  const f = snap(), key = snapKey(f);
+  if (pre && pre.key === key) return pre.p;
+  const p = (async () => { if (!C) C = await serverP; return buildPdf(f); })();
+  p.catch(() => {}); pre = { key, p }; return p;
+}
+$('signBtn').onclick = async () => {
+  const btn = $('signBtn'), err = $('err2');
+  const m = check(); if (m) { err.textContent = m; return; }
+  const otp = $('fotp').value.replace(/\D/g, '');
+  if (otp.length !== 6) { err.textContent = 'הקוד צריך להיות 6 ספרות.'; return; }
+  btn.disabled = true; btn.textContent = 'חותם…'; err.textContent = '';
+  try {
+    if (!(await ready(err))) return;
+    const f = snap(); let b;
+    try { b = await prepare(); } catch (e) { pre = null; b = await prepare(); }
+    const r = await api({ action: 'sign', otp, agree: true, docHash: C.docHash, pdf: b.out, ip: b.ip, ua: b.ua, clientTime: b.when.toISOString(),
+      fields: { name: f.name, idEnc: b.idEnc, phone: f.phone, email: f.email, startDate: f.startDate } });
+    if (!r.ok) {
+      err.textContent = { otp_wrong: 'הקוד לא נכון. בדוק/י ונסה/י שוב.', otp_expired: 'הקוד פג תוקף. בקש/י קוד חדש.', too_many: 'יותר מדי ניסיונות. בקש/י קוד חדש.', doc_changed: 'ההסכם עודכן בינתיים. רענן/י את הדף.' }[r.error] || (ERRS[r.error] ? ERRS[r.error][0] : 'החתימה לא נשמרה. נסה/י שוב.');
+      return;
+    }
+    $('main').classList.add('hide'); $('stop').classList.remove('hide');
+    $('stopIcon').textContent = '🎉'; $('stopTitle').textContent = 'ההסכם נחתם!'; $('stopText').textContent = 'עותק חתום נשלח עכשיו למייל שלך. נתראה בתהליך 🙏';
+  } catch (e) { console.error(e); err.textContent = 'משהו נתקע. נסה/י שוב בעוד רגע.'; }
+  finally { btn.disabled = false; btn.textContent = 'חתום על ההסכם'; }
+};
+</script>
+</body>
+</html>
