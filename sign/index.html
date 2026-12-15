@@ -73,12 +73,12 @@
     <h1 class="t" id="title"></h1>
     <p class="sub" id="hello"></p>
     <div class="card docwrap"><div id="ct" class="ct"></div>
-      <label class="chk"><input type="checkbox" id="fagree"> <span>קראתי את ההסכם ואני מסכים/ה לתנאיו</span></label>
+      <label class="chk"><input type="checkbox" id="fagree"> <span>קראתי את ההסכם, הבנתי אותו והסכמתי לתנאיו</span></label>
     </div>
     <div class="card">
       <h2 class="s">אימות ושליחה</h2>
       <div id="step1">
-        <p style="margin:0 0 12px">נשלח קוד חד-פעמי למייל שלך כדי לאמת שזה באמת את/ה.</p>
+        <p style="margin:0 0 12px">נשלח קוד חד-פעמי למייל שלך כדי לאמת את זהותך.</p>
         <div class="err" id="err1"></div>
         <button class="btn" id="sendOtp" type="button">שלח לי קוד אימות</button>
       </div>
@@ -124,10 +124,10 @@ const ERRS = {
   expired: ['הקישור פג תוקף', 'הקישור תקף ל-14 יום. אפשר לבקש מיהונתן קישור חדש.'],
   already_signed: ['ההסכם כבר נחתם', 'עותק חתום נשלח אליך במייל.', '✅'],
   cancelled: ['ההסכם בוטל', 'לפרטים אפשר לפנות ליהונתן: 058-500-8617'],
-  no_template: ['ההסכם עדיין לא מוכן', 'נסה/י שוב מאוחר יותר.']
+  no_template: ['ההסכם עדיין לא מוכן', 'אפשר לנסות שוב מאוחר יותר.']
 };
 function stop(code) {
-  const [t, x, i] = ERRS[code] || ['משהו לא עבד', 'נסה/י שוב בעוד רגע, או פנה/י ליהונתן: 058-500-8617'];
+  const [t, x, i] = ERRS[code] || ['משהו לא עבד', 'אפשר לנסות שוב בעוד רגע, או לפנות ליהונתן: 058-500-8617'];
   $('load').classList.add('hide'); $('main').classList.add('hide'); $('stop').classList.remove('hide');
   $('stopTitle').textContent = t; $('stopText').textContent = x; if (i) $('stopIcon').textContent = i;
 }
@@ -182,14 +182,14 @@ function render(p, data) {
   $('ct').innerHTML = window.CONTRACTS[p];
   $('title').textContent = TITLES[p] || 'הסכם אימון מנטלי';
   const first = String(data.n || '').trim().split(/\s+/)[0];
-  $('hello').textContent = (first ? 'שלום ' + first + ', ' : '') + 'זה ההסכם שלנו. קרא/י, השלם/י פרטים חסרים וחתום/י בסוף.';
+  $('hello').textContent = (first ? 'שלום ' + first + ', ' : '') + 'זה ההסכם שלנו. נשאר רק לקרוא, להשלים פרטים חסרים ולחתום בסוף.';
   const pre = { name: data.n, id: data.i, phone: data.p, email: data.e, start: data.s };
   $('ct').querySelectorAll('.f[data-k]').forEach(el => {
     const k = el.dataset.k, lbl = el.textContent.trim();
     if (k === 'date') { el.className = 'f val'; el.innerHTML = `<span class="lbl">${esc(lbl)}</span><b class="sentdate">${esc(dmy(data.d))}</b>`; return; }
     if (k === 'sig') {
       el.classList.add('sig'); el.dataset.k = 'sig';
-      el.innerHTML = `<span class="lbl" style="font-size:8.5pt;color:#8d8d8d">${esc(lbl)}</span><div class="padbox"><canvas id="pad" aria-label="משטח חתימה"></canvas></div><div class="padbar"><span>חתום/י כאן עם האצבע או העכבר</span><button type="button" id="clear">נקה</button></div>`;
+      el.innerHTML = `<span class="lbl" style="font-size:8.5pt;color:#8d8d8d">${esc(lbl)}</span><div class="padbox"><canvas id="pad" aria-label="משטח חתימה"></canvas></div><div class="padbar"><span>כאן חותמים – באצבע או בעכבר</span><button type="button" id="clear">נקה</button></div>`;
       return;
     }
     const f = FIELD[k]; if (!f) return;
@@ -284,14 +284,14 @@ function check() {
   if (val('phone').replace(/\D/g, '').length < 9) return bad('phone', 'מספר הטלפון לא נראה תקין.');
   if (!/^\S+@\S+\.\S+$/.test(val('email'))) return bad('email', 'כתובת האימייל לא תקינה.');
   if (!val('start')) return bad('start', 'צריך לבחור תאריך תחילת תהליך.');
-  if (!$('fagree').checked) return 'צריך לסמן שקראת את ההסכם ושאת/ה מסכים/ה לתנאיו.';
+  if (!$('fagree').checked) return 'צריך לסמן שקראת את ההסכם ושהסכמת לתנאיו.';
   if (!hasSig()) return 'צריך לחתום במשטח החתימה שבסוף ההסכם.';
   return '';
 }
 async function ready(errEl) {
   if (C) return true;
   errEl.textContent = 'מתחבר למערכת…';
-  try { C = await serverP; errEl.textContent = ''; return true; } catch (e) { errEl.textContent = 'אין חיבור למערכת כרגע. נסה/י שוב בעוד רגע.'; return false; }
+  try { C = await serverP; errEl.textContent = ''; return true; } catch (e) { errEl.textContent = 'אין חיבור למערכת כרגע. אפשר לנסות שוב בעוד רגע.'; return false; }
 }
 async function sendOtp(errEl, btn) {
   const m = check(); errEl.textContent = m; if (m) { const b = document.querySelector('.f.bad'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
@@ -300,13 +300,13 @@ async function sendOtp(errEl, btn) {
   $('step1').classList.add('hide'); $('step2').classList.remove('hide'); $('err2').textContent = 'שולח קוד ל-' + val('email') + '…'; $('fotp').focus();
   prepare();
   try {
-    if (!(await ready($('err2')))) throw { msg: 'אין חיבור למערכת כרגע. נסה/י שוב בעוד רגע.' };
+    if (!(await ready($('err2')))) throw { msg: 'אין חיבור למערכת כרגע. אפשר לנסות שוב בעוד רגע.' };
     const r = await api({ action: 'otp', email: val('email') });
-    if (!r.ok) throw { msg: r.error === 'too_many' ? 'נשלחו יותר מדי קודים. נסה/י שוב בעוד שעה.' : r.error in ERRS ? ERRS[r.error][0] : 'לא הצלחנו לשלוח קוד. נסה/י שוב.' };
+    if (!r.ok) throw { msg: r.error === 'too_many' ? 'נשלחו יותר מדי קודים. אפשר לנסות שוב בעוד שעה.' : r.error in ERRS ? ERRS[r.error][0] : 'לא הצלחנו לשלוח קוד. אפשר לנסות שוב.' };
     $('err2').textContent = 'הקוד נשלח ל-' + val('email');
   } catch (e) {
     $('step2').classList.add('hide'); $('step1').classList.remove('hide');
-    $('err1').textContent = (e && e.msg) || 'בעיית תקשורת. נסה/י שוב.';
+    $('err1').textContent = (e && e.msg) || 'בעיית תקשורת. אפשר לנסות שוב.';
   }
   finally { btn.disabled = false; btn.textContent = old; }
 }
@@ -372,7 +372,7 @@ async function buildPdf(f) {
     ['כתובת IP', '<span class="mono">' + esc(ip || 'לא זמינה') + '</span>'], ['מכשיר ודפדפן', '<span class="mono">' + esc(ua) + '</span>'],
     ['טביעת אצבע (SHA-256) של נוסח ההסכם', '<span class="mono">' + esc(C.docHash) + '</span>'], ['מזהה בקשה', '<span class="mono">' + esc(token) + '</span>'],
     ['אופן אימות', 'קוד חד-פעמי שנשלח לאימייל ואומת לפני החתימה']]) +
-    `<p style="color:#555;font-size:13px">העמודים הקודמים הם ההסכם כפי שהוצג לחותם/ת, עם הפרטים והחתימה. הקובץ החתום נשמר ונעול לאחר החתימה.</p>`));
+    `<p style="color:#555;font-size:13px">העמודים הקודמים הם ההסכם כפי שהוצג בעת החתימה, עם הפרטים והחתימה. הקובץ החתום נשמר ונעול לאחר החתימה.</p>`));
   const pdf = await PDFLib.PDFDocument.create();
   for (const j of imgs) { const img = await pdf.embedJpg(j), page = pdf.addPage([595.28, 841.89]); page.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 }); }
   pdf.setTitle(title + ' – ' + f.name); pdf.setProducer('המשרד של יהונתן');
@@ -398,12 +398,12 @@ $('signBtn').onclick = async () => {
     const r = await api({ action: 'sign', otp, agree: true, docHash: C.docHash, pdf: b.out, ip: b.ip, ua: b.ua, clientTime: b.when.toISOString(),
       fields: { name: f.name, idEnc: b.idEnc, phone: f.phone, email: f.email, startDate: f.startDate } });
     if (!r.ok) {
-      err.textContent = { otp_wrong: 'הקוד לא נכון. בדוק/י ונסה/י שוב.', otp_expired: 'הקוד פג תוקף. בקש/י קוד חדש.', too_many: 'יותר מדי ניסיונות. בקש/י קוד חדש.', doc_changed: 'ההסכם עודכן בינתיים. רענן/י את הדף.' }[r.error] || (ERRS[r.error] ? ERRS[r.error][0] : 'החתימה לא נשמרה. נסה/י שוב.');
+      err.textContent = { otp_wrong: 'הקוד לא נכון. כדאי לבדוק ולנסות שוב.', otp_expired: 'הקוד פג תוקף. אפשר לבקש קוד חדש.', too_many: 'יותר מדי ניסיונות. אפשר לבקש קוד חדש.', doc_changed: 'ההסכם עודכן בינתיים. צריך לרענן את הדף.' }[r.error] || (ERRS[r.error] ? ERRS[r.error][0] : 'החתימה לא נשמרה. אפשר לנסות שוב.');
       return;
     }
     $('main').classList.add('hide'); $('stop').classList.remove('hide');
     $('stopIcon').textContent = '🎉'; $('stopTitle').textContent = 'ההסכם נחתם!'; $('stopText').textContent = 'עותק חתום נשלח עכשיו למייל שלך. נתראה בתהליך 🙏';
-  } catch (e) { console.error(e); err.textContent = 'משהו נתקע. נסה/י שוב בעוד רגע.'; }
+  } catch (e) { console.error(e); err.textContent = 'משהו נתקע. אפשר לנסות שוב בעוד רגע.'; }
   finally { btn.disabled = false; btn.textContent = 'חתום על ההסכם'; }
 };
 </script>
